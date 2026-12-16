@@ -23,6 +23,16 @@ object GameFiles {
     fun state(ctx: Context, id: String) = File(states(ctx), "$id.state")
     fun picture(ctx: Context, id: String) = File(states(ctx), "$id.png")
 
+    /**
+     * The game as a file, for a core that only loads games from a path (bsnes: need_fullpath). The ROM sits in the
+     * APK's assets; its copy goes to the app's cache as roms/<name of the asset> and is rewritten when it differs.
+     */
+    fun romFile(ctx: Context, assetPath: String, bytes: ByteArray): File {
+        val file = File(File(ctx.cacheDir, "roms").apply { mkdirs() }, File(assetPath).name)
+        if (!file.exists() || file.length() != bytes.size.toLong() || !file.readBytes().contentEquals(bytes)) writeAtomic(file, bytes)
+        return file
+    }
+
     /** Writes through a temporary file so a crash mid-write never leaves half a save. */
     fun writeAtomic(file: File, bytes: ByteArray) {
         val tmp = File(file.parentFile, file.name + ".tmp")

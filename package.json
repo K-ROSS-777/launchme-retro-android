@@ -1,6 +1,6 @@
 {
   "name": "launchme-retro-android",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "LaunchME Retro for Android: a free SNES launcher with four homebrew games.",

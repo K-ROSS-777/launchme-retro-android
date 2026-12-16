@@ -1,4 +1,4 @@
-LaunchME Retro for Android v1.0.0: third-party notices
+LaunchME Retro for Android v1.0.1: third-party notices
 =====================================================
 
 LaunchME Retro for Android is free software, licensed under the GNU General Public License v3.0
@@ -9,7 +9,7 @@ app (Settings → Licenses). Where a license and this summary differ, the licens
 No commercial games, copyrighted ROMs or console BIOS files are included.
 
 **Source code.** The complete source of this app is at https://github.com/K-ROSS-777/launchme-retro-android. The
-release page (https://github.com/K-ROSS-777/launchme-retro-android/releases/tag/v1.0.0) also carries the source of
+release page (https://github.com/K-ROSS-777/launchme-retro-android/releases/tag/v1.0.1) also carries the source of
 the bsnes core at the version shipped. Each link below points to the version used.
 
 

@@ -1,4 +1,4 @@
-LaunchME Retro for Android v1.0.0
+LaunchME Retro for Android v1.0.1
 =================================
 
 *Español: ver LEEME.md.*
@@ -32,13 +32,13 @@ Install it
 LaunchME Retro is not on Google Play. You install the APK file from the official release page:
 https://github.com/K-ROSS-777/launchme-retro-android/releases
 
-1. On your phone or tablet, open the release page and download `LaunchME-Retro-Android-1.0.0.apk`.
+1. On your phone or tablet, open the release page and download `LaunchME-Retro-Android-1.0.1.apk`.
 2. Open the downloaded file. Android asks whether the app you downloaded it with (your browser or Files) may
    install unknown apps. Allow it for that app, go back, and tap **Install**.
 3. Google Play Protect may say the app is unknown to it. LaunchME Retro is signed by its author but not published on
    Google Play. Install it anyway only if you downloaded it from the official release page above.
 
-To check the file before you install it, compare its SHA-256 with `LaunchME-Retro-Android-1.0.0.apk.sha256` on the
+To check the file before you install it, compare its SHA-256 with `LaunchME-Retro-Android-1.0.1.apk.sha256` on the
 release page.
 
 To update, install a newer APK from the release page over this one: your saved games and play time stay. Uninstalling

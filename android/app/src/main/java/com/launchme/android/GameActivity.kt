@@ -123,7 +123,11 @@ class GameActivity : AppCompatActivity() {
         val n64 = console == "n64"
         val data = GLRetroViewData(this).apply {
             coreFilePath = File(applicationInfo.nativeLibraryDir, if (n64) N64_CORE else SNES_CORE).absolutePath
-            gameFileBytes = rom
+            // bsnes loads games only from a file path (need_fullpath); given bytes, LibretroDroid passes it no game
+            // at all and it runs without a cartridge: black picture, silence (v1.0.0, plan.md F5). Snes9x and
+            // Mupen64Plus-Next take the bytes.
+            if (!n64 && BuildConfig.SNES_BACKEND == "bsnes") gameFilePath = GameFiles.romFile(this@GameActivity, path, rom).absolutePath
+            else gameFileBytes = rom
             systemDirectory = GameFiles.system(this@GameActivity).absolutePath
             savesDirectory = GameFiles.coreSaves(this@GameActivity).absolutePath
             saveRAMState = if (bench != null) null else GameFiles.sram(this@GameActivity, gameId).takeIf { it.exists() }?.readBytes()
