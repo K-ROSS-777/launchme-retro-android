@@ -1,0 +1,8 @@
+{
+  "appId": "com.launchme.android",
+  "appName": "LaunchME",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#07080c"
+  }
+}

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Free edition (app.launchme.retro): its own name, so it sits next to the owner's personal app. -->
+<resources>
+    <string name="app_name">LaunchME Retro</string>
+    <string name="title_activity_main">LaunchME Retro</string>
+    <string name="package_name">app.launchme.retro</string>
+    <string name="custom_url_scheme">app.launchme.retro</string>
+</resources>

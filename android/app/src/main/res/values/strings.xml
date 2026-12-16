@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">LaunchME</string>
+    <string name="title_activity_main">LaunchME</string>
+    <string name="package_name">com.launchme.android</string>
+    <string name="custom_url_scheme">com.launchme.android</string>
+    <string name="pause_paused">PAUSED</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_save">Save here</string>
+    <string name="pause_load">Load saved point</string>
+    <string name="pause_reset">Restart game</string>
+    <string name="pause_quit">Save and quit</string>
+    <string name="bench_running">Checking this device · %1$s · %2$s</string>
+    <string name="pause_button">Pause</string>
+    <string name="toast_saved">Saved</string>
+    <string name="toast_save_failed">Could not save</string>
+    <string name="toast_loaded">Loaded</string>
+    <string name="toast_no_state">No saved point yet</string>
+</resources>

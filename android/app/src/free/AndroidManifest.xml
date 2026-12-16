@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Free edition (LaunchME Retro), merged into src/main/AndroidManifest.xml: the app never goes online, so it does
+     not ask for the internet permission (the launcher's pages come from the APK through Capacitor's local server). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+</manifest>

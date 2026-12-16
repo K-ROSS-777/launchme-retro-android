@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ws:" />
+    <title>LaunchME Overlay</title>
+    <link rel="stylesheet" href="./overlay.css" />
+    <link rel="stylesheet" href="./controls-card.css" />
+  </head>
+  <body>
+    <div class="scrim"></div>
+    <aside class="panel" role="dialog" aria-label="Game menu" data-i18n-aria="ov.menu">
+      <div class="topbar">
+        <div class="brand"><img src="./assets/logo.png" alt="" /><span>Launch<b>ME</b></span></div>
+        <div class="status">
+          <span class="battery" id="battery" hidden><i></i><i></i><i></i><em></em></span>
+          <span class="clock" id="clock"></span>
+        </div>
+      </div>
+      <div class="game">
+        <div class="console" id="console"></div>
+        <div class="title" id="title"></div>
+        <div class="session" id="session"></div>
+      </div>
+      <nav id="menu">
+        <button class="nav" data-action="resume" data-i18n="ov.resume">Resume</button>
+        <button class="nav state" data-action="save" data-i18n="ov.save">Save State</button>
+        <button class="nav state" data-action="load" data-i18n="ov.load">Load State</button>
+        <button class="nav" data-panel="controls" id="controls-item" data-i18n="ov.controls">Controls</button>
+        <button class="nav toggle" data-action="look" id="look-item"><span data-i18n="ov.look">Look</span><b id="v-look"></b></button>
+        <button class="nav" data-action="restart" data-i18n="ov.restart">Restart game</button>
+        <button class="nav danger" data-action="quit" data-i18n="ov.quit">Quit to LaunchME</button>
+        <div class="sect" data-i18n="ov.sound">Sound</div>
+        <div class="nav slider" data-vol="system" role="slider" aria-label="System volume" data-i18n-aria="ov.systemVolume">
+          <div class="lab"><span data-i18n="ov.systemVolume">System volume</span><b id="v-system"></b></div>
+          <div class="bar"><i id="b-system"></i></div>
+        </div>
+        <div class="nav slider" data-vol="game" role="slider" aria-label="Game volume" data-i18n-aria="ov.gameVolume">
+          <div class="lab"><span data-i18n="ov.gameVolume">Game volume</span><b id="v-game"></b></div>
+          <div class="bar"><i id="b-game"></i></div>
+        </div>
+        <button class="nav toggle" data-vol="mute"><span data-i18n="ov.muteAll">Mute all sound</span><b id="v-mute"></b></button>
+      </nav>
+      <div class="toast" id="toast" role="status"></div>
+      <div class="hint"><kbd>A</kbd> <span data-i18n="ov.hintSelect">Select</span> <kbd>B</kbd> <span data-i18n="ov.hintResume">Resume</span> <kbd>←→</kbd> <span data-i18n="ov.hintVolume">Volume</span></div>
+    </aside>
+    <section class="ctl-side" id="ctl" hidden></section>
+    <script type="module" src="./overlay.ts"></script>
+  </body>
+</html>

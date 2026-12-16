@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: launchme:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ws:" />
+    <title>LaunchME</title>
+    <link rel="stylesheet" href="./launch-card.css" />
+    <link rel="stylesheet" href="./curtain.css" />
+    <link rel="stylesheet" href="./controls-card.css" />
+  </head>
+  <body>
+    <div class="lcard" id="card" hidden>
+      <div class="art" id="art"></div>
+      <div class="info">
+        <div class="brand"><img src="./assets/logo.png" alt="" /><span>Launch<b>ME</b></span></div>
+        <div class="what" id="what">Starting</div>
+        <div class="title" id="title"></div>
+        <div class="row"><div class="spinner"></div><span id="elapsed"></span></div>
+        <p class="slow" id="slow" hidden><span data-i18n="cur.slow">The first start on a new PC can take a while.</span>
+          <button id="cancel" type="button"><kbd>B</kbd> <span data-i18n="hint.cancel">Cancel</span></button></p>
+      </div>
+    </div>
+    <div class="ctl-bottom" id="ctl" hidden></div>
+    <script type="module" src="./curtain.ts"></script>
+  </body>
+</html>

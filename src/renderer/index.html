@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: launchme:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ws:; media-src 'self' blob:"
+    />
+    <title>LaunchME</title>
+    <link rel="stylesheet" href="./launch-card.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="backdrop" id="backdrop" aria-hidden="true"><div class="bd"></div><div class="bd"></div></div>
+    <div class="glow" aria-hidden="true"></div>
+    <header class="top">
+      <div class="brand">
+        <img class="logo" src="./assets/logo.png" alt="" />
+        <div>
+          <div class="word">Launch<span>ME</span></div>
+          <div class="tier" id="tier"></div>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs" role="tablist"></nav>
+      <div class="tools">
+        <button class="player" id="player" type="button" hidden aria-label="Switch player" data-i18n-aria="aria.switchPlayer"></button>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+          <input id="search" type="search" placeholder="Search games" data-i18n-ph="search.placeholder" autocomplete="off" spellcheck="false" />
+        </label>
+        <button class="icon-btn" id="open-filters" type="button" aria-label="Sort and filter" data-i18n-aria="aria.filters">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z" /></svg>
+        </button>
+        <button class="icon-btn" id="open-settings" type="button" aria-label="Settings" data-i18n-aria="aria.settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="scroller">
+      <div id="shelves"></div>
+      <section class="library">
+        <div class="lib-head">
+          <h2 id="grid-title"></h2>
+          <span class="count" id="count"></span>
+          <span class="chips" id="chips"></span>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="empty" id="empty" hidden></div>
+      </section>
+    </main>
+    <nav class="letters" id="letters" aria-label="Jump to letter" data-i18n-aria="aria.letters"></nav>
+
+    <div class="letter-flash" id="letter-flash" aria-hidden="true"></div>
+    <section class="modal" id="picker" hidden aria-label="Jump to letter" data-i18n-aria="aria.letters"></section>
+    <section class="modal who" id="who" hidden aria-label="Who is playing" data-i18n-aria="aria.who"></section>
+    <section class="modal" id="osk" hidden aria-label="Search keyboard" data-i18n-aria="aria.osk"></section>
+    <aside class="drawer" id="detail" hidden aria-label="Game details" data-i18n-aria="aria.detail"></aside>
+    <aside class="drawer" id="settings" hidden aria-label="Settings" data-i18n-aria="aria.settings"></aside>
+    <aside class="drawer" id="filters" hidden aria-label="Sort and filter" data-i18n-aria="aria.filters"></aside>
+    <section class="stats-page" id="stats" hidden aria-label="Play stats" data-i18n-aria="aria.stats"></section>
+    <section class="yv" id="yv" hidden aria-label="Year-in-review video" data-i18n-aria="aria.yv">
+      <canvas id="yv-canvas"></canvas>
+      <video id="yv-video" hidden playsinline></video>
+      <div class="yv-bar" id="yv-bar"></div>
+    </section>
+
+    <!-- Play transition: a copy of the curtain's card (launch-card.css), moved outside the zoomed body at start. -->
+    <div class="launch-fx" id="launching" hidden>
+      <div class="lcard">
+        <div class="art" id="lc-art"></div>
+        <div class="info">
+          <div class="brand"><img src="./assets/logo.png" alt="" /><span>Launch<b>ME</b></span></div>
+          <div class="what" id="lc-what">Starting</div>
+          <div class="title" id="lc-title"></div>
+          <div class="row"><div class="spinner"></div></div>
+        </div>
+      </div>
+      <div class="fly" id="fly" hidden></div>
+    </div>
+
+    <footer class="hints" id="hints">
+      <span><kbd class="a">A</kbd> <span data-i18n="hint.play">Play</span></span>
+      <span><kbd class="y">Y</kbd> <span data-i18n="hint.favorite">Favorite</span></span>
+      <span><kbd>☰</kbd> <span data-i18n="hint.details">Details</span></span>
+      <span><kbd>LB</kbd><kbd>RB</kbd> <span id="tabhint">Consoles</span></span>
+      <span><kbd>LT</kbd><kbd>RT</kbd> <span data-i18n="hint.letters">Letters</span></span>
+      <span><kbd class="x">X</kbd> <span data-i18n="hint.holdX">Hold: A–Z / Search</span></span>
+      <span><kbd>R3</kbd> <span data-i18n="hint.filters">Filters</span></span>
+      <span><kbd>⧉</kbd> <span data-i18n="hint.settings">Settings</span></span>
+      <span class="power-note" id="power-note" data-i18n="hint.battery" hidden>On battery · plug in for best performance</span>
+      <span class="status" id="status"></span>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

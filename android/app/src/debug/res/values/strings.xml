@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Debug builds (com.launchme.android.debug) show their own name, next to the release app. -->
+<resources>
+    <string name="app_name">LaunchME (debug)</string>
+    <string name="title_activity_main">LaunchME (debug)</string>
+</resources>

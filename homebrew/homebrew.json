@@ -1,0 +1,61 @@
+{
+  "_comment": "The four homebrew games of LaunchME Retro. scripts/pack.mjs checks each ROM against its SHA-256 here. art/<key>.png are the covers: screenshots taken by LaunchME.",
+  "games": [
+    {
+      "key": "castle-platformer",
+      "gameId": "snes-2043cd609a",
+      "title": "Castle Platformer",
+      "console": "snes",
+      "folder": "SNES",
+      "file": "Castle Platformer.sfc",
+      "sha256": "8b325cbc3b5eee257b906f11b0a0bced2925c503293e9f242ca0492f23804df8",
+      "author": "undisbeliever",
+      "license": "MIT (code); graphics CC0 from OpenGameArt: Castle Platformer by Jetrel, Simple SVG ice platformer tiles by qubodup, Classic hero and baddies pack by Jason-Em",
+      "source": "https://github.com/undisbeliever/castle_platformer",
+      "tag": "v1.04",
+      "download": "https://github.com/undisbeliever/castle_platformer/releases/download/v1.04/Castle.Platformer.v1.04.zip"
+    },
+    {
+      "key": "pipes",
+      "gameId": "snes-39f7d4a711",
+      "title": "Pipes",
+      "console": "snes",
+      "folder": "SNES",
+      "file": "Pipes.sfc",
+      "sha256": "2675243671ceec5ac9688e2d78c6c0948d341840d5bee8f576f97d5ced043dca",
+      "author": "undisbeliever",
+      "license": "MIT",
+      "source": "https://github.com/undisbeliever/pipes",
+      "tag": "v1.02",
+      "download": "https://github.com/undisbeliever/pipes/releases/download/v1.02/Pipes.v1.02.zip"
+    },
+    {
+      "key": "bat-cave",
+      "gameId": "snes-162ad9a439",
+      "title": "Bat Cave",
+      "console": "snes",
+      "folder": "SNES",
+      "file": "Bat Cave.sfc",
+      "sha256": "ec0b3518dc1d388da6451f6dd5f87afa7153000b4ed8070d951799504e81d8f1",
+      "author": "undisbeliever",
+      "license": "MIT (code); bat sprite CC0 from OpenGameArt: Bat (32x32) by MoikMellah",
+      "source": "https://github.com/undisbeliever/bat-cave",
+      "tag": "v1.02",
+      "download": "https://github.com/undisbeliever/bat-cave/releases/download/v1.02/Bat.Cave.v1.02.zip"
+    },
+    {
+      "key": "pink-wall",
+      "gameId": "snes-0871aab8b0",
+      "title": "Pink Wall",
+      "console": "snes",
+      "folder": "SNES",
+      "file": "Pink Wall.sfc",
+      "sha256": "c25a17c65669fe1e42de535790ae2a03176e26b6b8432bfe568ffde824142ddc",
+      "author": "Luciano C. Siqueira (built with JavaSNES by BrunoRNS and PVSnesLib)",
+      "license": "GPL-3.0; music pollen8.it is the PVSnesLib example module (PVSnesLib, MIT)",
+      "source": "https://github.com/LucianoCSiqueira/pinkwall",
+      "tag": "v1.0.1",
+      "download": "https://github.com/LucianoCSiqueira/pinkwall/releases/download/v1.0.1/PinkWall.sfc"
+    }
+  ]
+}

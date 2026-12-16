@@ -1,0 +1,78 @@
+:root { --red: #ff2a2a; --text: #eef0f5; --dim: #8d93a2; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: transparent; color: var(--text); font: 16px/1.4 'Segoe UI', system-ui, sans-serif; overflow: hidden; user-select: none; }
+.scrim { position: fixed; inset: 0; background: linear-gradient(90deg, rgba(3, 4, 7, 0.9) 0%, rgba(3, 4, 7, 0.6) 45%, rgba(3, 4, 7, 0.28) 100%); }
+/* Xbox-guide style: a tall panel docked on the left, scaled with the screen height. */
+.panel {
+  position: fixed; left: 3.5vw; top: 4vh; bottom: 4vh;
+  width: clamp(330px, 30vw, 520px); padding: 2.6vh 26px 2vh;
+  display: flex; flex-direction: column; overflow-y: auto;
+  font-size: clamp(13px, 1.75vh, 20px);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  animation: in 160ms ease-out;
+  scrollbar-width: none;
+}
+@keyframes in { from { opacity: 0; transform: translateX(-14px); } }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1em; letter-spacing: 0.4px; }
+.brand img { width: 1.8em; height: 1.8em; filter: drop-shadow(0 0 8px rgba(255, 42, 42, 0.6)); }
+.brand b { color: var(--red); }
+.status { display: flex; align-items: center; gap: 14px; color: #d5d8e0; font-size: 0.95em; font-variant-numeric: tabular-nums; }
+.clock { font-weight: 600; }
+.battery { display: inline-flex; align-items: center; gap: 2px; padding: 3px 4px; border: 1.5px solid rgba(255, 255, 255, 0.55); border-radius: 4px; position: relative; }
+.battery::after { content: ''; position: absolute; right: -4px; top: 50%; width: 2px; height: 6px; transform: translateY(-50%); background: rgba(255, 255, 255, 0.55); border-radius: 0 2px 2px 0; }
+.battery i { width: 5px; height: 9px; border-radius: 1px; background: rgba(255, 255, 255, 0.12); }
+.battery em { position: absolute; left: calc(100% + 9px); font-style: normal; font-size: 0.8em; color: var(--dim); white-space: nowrap; }
+.battery { margin-right: 52px; }
+.battery.l1 i:nth-child(1) { background: #ff6b5e; }
+.battery.l2 i:nth-child(-n + 2), .battery.l3 i { background: #4ade80; }
+.battery.wired i { background: #9fb4ff; }
+.game { margin: 2.4vh 0 1.8vh; }
+.console { color: var(--dim); font-size: 0.75em; text-transform: uppercase; letter-spacing: 2px; }
+.title { font-size: 1.5em; font-weight: 650; margin-top: 2px; line-height: 1.15; }
+.session { color: var(--dim); font-size: 0.85em; margin-top: 4px; }
+nav { display: flex; flex-direction: column; gap: 0.75vh; }
+.nav {
+  text-align: left; font: inherit; color: var(--text); cursor: pointer;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 11px; padding: 1.25vh 16px; transition: background 0.12s, border-color 0.12s, transform 0.12s;
+}
+.nav.sel, .nav:hover { background: rgba(255, 42, 42, 0.16); border-color: var(--red); transform: translateX(4px); outline: none; }
+.nav.danger.sel { background: rgba(255, 42, 42, 0.28); }
+.sect { margin: 1.4vh 2px 0.2vh; color: var(--dim); font-size: 0.72em; letter-spacing: 2px; text-transform: uppercase; }
+.slider .lab { display: flex; justify-content: space-between; align-items: baseline; }
+.slider .lab b { font-weight: 650; color: #ffb3b3; font-variant-numeric: tabular-nums; }
+.bar { height: 6px; margin-top: 0.9vh; border-radius: 3px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #ff4b4b, #ff8a5c); transition: width 0.1s; }
+.slider.off { opacity: 0.5; }
+.slider.off .lab b { color: var(--dim); font-weight: 500; }
+.slider.sel .lab span::before { content: '‹ '; color: var(--dim); }
+.slider.sel .lab span::after { content: ' ›'; color: var(--dim); }
+.toggle { display: flex; justify-content: space-between; align-items: baseline; }
+.toggle b { font-weight: 650; color: var(--dim); }
+.toggle.on b { color: #ff7a7a; }
+.toast { min-height: 1.4em; margin-top: 1.4vh; color: #ff9b9b; font-size: 0.9em; }
+.hint { margin-top: auto; padding-top: 1vh; color: var(--dim); font-size: 0.8em; }
+kbd { display: inline-block; min-width: 22px; padding: 1px 6px; margin: 0 4px 0 8px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.2); font: inherit; font-size: 0.9em; text-align: center; }
+kbd:first-child { margin-left: 0; }
+
+/* Controls card (V3): shown on the right while the Controls row is selected. */
+.ctl-side { position: fixed; top: 4vh; bottom: 4vh; right: 3.5vw; left: calc(3.5vw + clamp(330px, 30vw, 520px) + 3vw);
+  display: flex; align-items: center; justify-content: center; pointer-events: none; animation: in 160ms ease-out; }
+.ctl-side .ctl-card { padding: 3vh 2.4vw; border-radius: 20px; background: rgba(8, 9, 13, 0.82); border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); }
+
+/* Short displays (a 1080p TV at 125 %+, an 857 px tablet): tighter rows so the whole menu and its hint line fit
+   without scrolling (L4; Spanish rows are no taller, but the hint was cut off here in both languages). */
+@media (max-height: 950px) {
+  .game { margin: 1.4vh 0 1.1vh; }
+  nav { gap: 0.55vh; }
+  .nav { padding: 0.95vh 14px; }
+  .sect { margin-top: 0.9vh; }
+  .bar { margin-top: 0.6vh; }
+  .toast { margin-top: 0.8vh; }
+}

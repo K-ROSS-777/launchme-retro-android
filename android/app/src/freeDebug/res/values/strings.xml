@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Free edition debug builds (app.launchme.retro.debug). -->
+<resources>
+    <string name="app_name">LaunchME Retro (debug)</string>
+    <string name="title_activity_main">LaunchME Retro (debug)</string>
+</resources>

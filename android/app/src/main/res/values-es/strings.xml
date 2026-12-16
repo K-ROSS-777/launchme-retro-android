@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Spanish text of the game screens (pause menu, device check label). Chosen by the launcher's language setting
+     (UiLang), not only the device's, so it matches the launcher. Neutral Latin American Spanish, as in the app. -->
+<resources>
+    <string name="pause_paused">EN PAUSA</string>
+    <string name="pause_resume">Continuar</string>
+    <string name="pause_save">Guardar aquí</string>
+    <string name="pause_load">Cargar punto guardado</string>
+    <string name="pause_reset">Reiniciar juego</string>
+    <string name="pause_quit">Guardar y salir</string>
+    <string name="bench_running">Revisando este dispositivo · %1$s · %2$s</string>
+    <string name="pause_button">Pausa</string>
+    <string name="toast_saved">Guardado</string>
+    <string name="toast_save_failed">No se pudo guardar</string>
+    <string name="toast_loaded">Cargado</string>
+    <string name="toast_no_state">Todavía no hay un punto guardado</string>
+</resources>
